@@ -1,0 +1,82 @@
+﻿pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'voyage-analytics-api'
+        IMAGE_TAG = "${env.BUILD_NUMBER ?: 'latest'}"
+        ENABLE_K8S_DEPLOY = 'false'
+        KUBECONFIG_CRED_ID = 'voyage-k8s-kubeconfig'
+        PYTHON_BIN = 'python3'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Environment Setup') {
+            steps {
+                sh '''
+                    ${PYTHON_BIN} -m venv .venv
+                    . .venv/bin/activate
+                    pip install --upgrade pip
+                    pip install -r requirements.txt -r api/requirements.txt
+                '''
+            }
+        }
+
+        stage('Code Quality') {
+            steps {
+                sh '''
+                    . .venv/bin/activate
+                    python -m compileall -q src api streamlit_app mlflow_tracking
+                '''
+            }
+        }
+
+        stage('Automated Tests') {
+            steps {
+                sh '''
+                    mkdir -p reports
+                    . .venv/bin/activate
+                    python -m pytest tests/ -v --junitxml=reports/root-tests.xml
+                    python -m pytest api/tests/ -v --junitxml=reports/api-tests.xml
+                '''
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh '''
+                    docker build -f docker/Dockerfile -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest .
+                '''
+            }
+        }
+
+        stage('Deployment') {
+            when {
+                expression { return env.ENABLE_K8S_DEPLOY == 'true' }
+            }
+            steps {
+                withCredentials([file(credentialsId: env.KUBECONFIG_CRED_ID, variable: 'KUBECONFIG')]) {
+                    sh '''
+                        kubectl apply -f k8s/deployment.yml
+                        kubectl apply -f k8s/service.yml
+                        kubectl rollout status deployment/voyage-analytics-api --timeout=120s
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'reports/*.xml'
+        }
+        failure {
+            echo "Pipeline failed. Inspect stage logs and JUnit test reports."
+        }
+    }
+}

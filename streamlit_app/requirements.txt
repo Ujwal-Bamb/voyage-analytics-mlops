@@ -1,0 +1,4 @@
+﻿# Streamlit UI dependencies
+# Install shared ML dependencies first: pip install -r requirements.txt
+streamlit>=1.35.0,<2.0.0
+plotly>=5.20.0,<8.0.0

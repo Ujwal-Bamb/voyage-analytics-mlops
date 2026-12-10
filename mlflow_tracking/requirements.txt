@@ -1,0 +1,3 @@
+﻿# MLflow tracking dependencies
+# Install shared ML dependencies first: pip install -r requirements.txt
+mlflow>=2.12.0,<4.0.0

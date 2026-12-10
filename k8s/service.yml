@@ -1,0 +1,17 @@
+﻿apiVersion: v1
+kind: Service
+metadata:
+  name: voyage-analytics-api-service
+  labels:
+    app: voyage-analytics-api
+spec:
+  # ClusterIP exposes the API internally within the Kubernetes cluster.
+  # Change to NodePort for local node-port testing or LoadBalancer on cloud providers.
+  type: ClusterIP
+  selector:
+    app: voyage-analytics-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 5001

@@ -1,0 +1,47 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MLflow local tracking
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Model artifacts (generated locally)
+*.pkl
+*.joblib
+
+# Temporary & OS files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Large datasets (kept outside repo or ignored if copied)
+data/*.csv
+
+# Local temporary build/inspection helper scripts
+inspect_data.py
+build_nb1.py
+build_nb2.py
+build_nb3.py
+update_notebooks.py
