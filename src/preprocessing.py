@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import urllib.request
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -16,14 +17,18 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_GITHUB_DATA_BASE = (
+    "https://raw.githubusercontent.com/Ujwal-Bamb/voyage-analytics-mlops/main/data"
+)
 
 
 def resolve_dataset_path(
     filename: str,
     env_var: str | None = None,
     explicit_path: str | Path | None = None,
+    download_if_missing: bool = True,
 ) -> Path:
-    """Resolve a dataset CSV path from explicit arg, env var, or default locations."""
+    """Resolve a dataset CSV path locally or download from GitHub if missing."""
     candidates: list[Path] = []
     if explicit_path is not None:
         candidates.append(Path(explicit_path))
@@ -35,8 +40,9 @@ def resolve_dataset_path(
     candidates.extend(
         [
             REPO_ROOT / "data" / filename,
-            REPO_ROOT.parent / filename,
+            Path.cwd() / "data" / filename,
             Path.cwd() / filename,
+            REPO_ROOT.parent / filename,
             Path.cwd().parent / filename,
         ]
     )
@@ -45,6 +51,21 @@ def resolve_dataset_path(
         resolved = candidate.resolve()
         if resolved.is_file():
             return resolved
+
+    if download_if_missing:
+        base_url = os.getenv("GITHUB_RAW_DATA_BASE", DEFAULT_GITHUB_DATA_BASE).rstrip("/")
+        url = f"{base_url}/{filename}"
+        dest = (REPO_ROOT / "data" / filename).resolve()
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            urllib.request.urlretrieve(url, dest)
+            if dest.is_file() and dest.stat().st_size > 0:
+                return dest
+        except Exception as exc:
+            searched = ", ".join(str(c) for c in candidates)
+            raise FileNotFoundError(
+                f"Could not locate '{filename}' locally ({searched}) or download from '{url}': {exc}"
+            ) from exc
 
     searched = ", ".join(str(c) for c in candidates)
     raise FileNotFoundError(

@@ -1,6 +1,6 @@
 # Voyage Analytics — Dataset Inspection & Findings
 
-Original source datasets are located in the workspace root (`../users.csv`, `../flights.csv`, `../hotels.csv`) and are **never modified or overwritten**. Dataset paths are configurable via environment variables (`VOYAGE_DATA_DIR`, `USERS_CSV_PATH`, `FLIGHTS_CSV_PATH`, `HOTELS_CSV_PATH`).
+Source datasets are stored in `data/` (`users.csv`, `flights.csv`, `hotels.csv`) and hosted in the GitHub repository (`https://raw.githubusercontent.com/Ujwal-Bamb/voyage-analytics-mlops/main/data/`). Dataset paths are configurable via environment variables (`VOYAGE_DATA_DIR`, `USERS_CSV_PATH`, `FLIGHTS_CSV_PATH`, `HOTELS_CSV_PATH`, `GITHUB_RAW_DATA_BASE`).
 
 ---
 

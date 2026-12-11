@@ -36,9 +36,6 @@ mlflow.db
 .DS_Store
 Thumbs.db
 
-# Large datasets (kept outside repo or ignored if copied)
-data/*.csv
-
 # Local temporary build/inspection helper scripts
 inspect_data.py
 build_nb1.py

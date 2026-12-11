@@ -21,19 +21,14 @@ from typing import Any
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+_dag_path = Path(__file__).resolve()
+REPO_ROOT = (
+    _dag_path.parents[1]
+    if (_dag_path.parents[1] / "src").is_dir()
+    else _dag_path.parents[2]
+)
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
-
-from src.preprocessing import (
-    load_dataset,
-    resolve_dataset_path,
-    validate_numeric_bounds,
-)
-from src.train_regression import (
-    REQUIRED_FLIGHT_COLUMNS,
-    run_regression_training,
-)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -46,6 +41,9 @@ PROD_ARTIFACT_PATH = REPO_ROOT / "api" / "artifacts" / "flight_price_pipeline.pk
 
 def validate_data_task(**context: Any) -> dict[str, Any]:
     """Verify flights.csv exists, matches required schema, and has valid rows."""
+    from src.preprocessing import load_dataset, resolve_dataset_path
+    from src.train_regression import REQUIRED_FLIGHT_COLUMNS
+
     csv_path = resolve_dataset_path("flights.csv", env_var="FLIGHTS_CSV_PATH")
     df = load_dataset(
         csv_path,
@@ -61,6 +59,9 @@ def validate_data_task(**context: Any) -> dict[str, Any]:
 
 def preprocess_data_task(**context: Any) -> dict[str, Any]:
     """Verify data cleaning and numeric bounds using src.preprocessing."""
+    from src.preprocessing import load_dataset, validate_numeric_bounds
+    from src.train_regression import REQUIRED_FLIGHT_COLUMNS
+
     ti = context["ti"]
     validation_info = ti.xcom_pull(task_ids="validate_data")
     df = load_dataset(
@@ -89,6 +90,8 @@ def preprocess_data_task(**context: Any) -> dict[str, Any]:
 
 def train_regression_model_task(**context: Any) -> dict[str, Any]:
     """Train regression models and write candidate pipeline to staging path."""
+    from src.train_regression import run_regression_training
+
     ti = context["ti"]
     prep_info = ti.xcom_pull(task_ids="preprocess_data")
     summary = run_regression_training(
@@ -146,7 +149,7 @@ def save_model_artifact_task(**context: Any) -> str:
         raise FileNotFoundError(f"Staging artifact missing at {staging_path}")
 
     PROD_ARTIFACT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(staging_path, PROD_ARTIFACT_PATH)
+    shutil.copyfile(staging_path, PROD_ARTIFACT_PATH)
     LOGGER.info("Promoted approved model artifact to %s", PROD_ARTIFACT_PATH)
     return str(PROD_ARTIFACT_PATH)
 

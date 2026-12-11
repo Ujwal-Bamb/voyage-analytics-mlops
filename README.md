@@ -36,7 +36,7 @@
 
 ## Datasets & Relationships
 
-Source CSVs are kept unmodified in the parent workspace directory (configured via environment variables; see [data/README.md](data/README.md)):
+Source CSVs are stored in [`data/`](data/) inside the repository (`data/users.csv`, `data/flights.csv`, `data/hotels.csv`) and are automatically loaded from GitHub raw URLs when running in Google Colab (see [data/README.md](data/README.md)):
 
 | Dataset | Shape | Primary Key | Nulls / Duplicates | Summary |
 | --- | --- | --- | --- | --- |
@@ -77,7 +77,10 @@ voyage-analytics-mlops/
 ├── .env.example
 ├── requirements.txt
 ├── data/
-│   └── README.md
+│   ├── README.md
+│   ├── users.csv
+│   ├── flights.csv
+│   └── hotels.csv
 ├── notebooks/
 │   ├── 01_flight_price_regression.ipynb
 │   ├── 02_gender_classification.ipynb
@@ -149,7 +152,21 @@ voyage-analytics-mlops/
 - **Apache Airflow (`airflow/dags/voyage_regression_dag.py`):** 6-task DAG `voyage_flight_price_regression` with quality gate (`R2 >= 0.90, RMSE <= 100`). Syntax compiled; Airflow runtime pending.
 - **Jenkins (`jenkins/Jenkinsfile`):** 6-stage declarative pipeline with JUnit test reporting and conditional K8s deployment. Implemented; controller run pending.
 
-## How to Run & Test
+## Running in Google Colab
+
+All three notebooks are **zero-upload Colab ready**—they automatically clone the repository's `src/` modules and load `data/users.csv`, `data/flights.csv`, and `data/hotels.csv` directly from GitHub (`https://raw.githubusercontent.com/Ujwal-Bamb/voyage-analytics-mlops/main/data/`) without requiring `files.upload()` or Google Drive mounts:
+
+1. Open any notebook in Google Colab using the links below (replace the placeholder URLs with your actual shared Colab links).
+2. Click **Runtime → Run all**.
+3. The setup and data-loading cells automatically fetch `src/` and `data/*.csv` from GitHub.
+
+| Notebook | Google Colab Link (Placeholder — Replace with Actual Link) |
+| --- | --- |
+| **01 — Flight Price Regression** | `[https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/01_flight_price_regression.ipynb]` |
+| **02 — Gender Classification** | `[https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/02_gender_classification.ipynb]` |
+| **03 — Hotel Recommendation** | `[https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/03_hotel_recommendation.ipynb]` |
+
+## How to Run & Test Locally
 
 Run from `voyage-analytics-mlops/`:
 

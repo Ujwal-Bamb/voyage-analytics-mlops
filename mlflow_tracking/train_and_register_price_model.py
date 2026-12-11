@@ -72,6 +72,8 @@ def run_mlflow_tracking(
                 "best_model": summary["best_model"],
                 "train_rows": summary["train_rows"],
                 "test_rows": summary["test_rows"],
+                "split_strategy": summary.get("split_strategy", "GroupShuffleSplit"),
+                "group_overlap_count": summary.get("group_overlap_count", 0),
                 "random_state": random_state,
                 "selection_metric": "rmse",
             }
