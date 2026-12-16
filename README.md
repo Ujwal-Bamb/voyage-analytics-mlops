@@ -20,7 +20,6 @@ The deployed application provides an interactive interface for exploring the Voy
 - **Flight Price Regression Notebook:** [GitHub](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/01_flight_price_regression.ipynb)
 - **Gender Classification Notebook:** [GitHub](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/02_gender_classification.ipynb)
 - **Hotel Recommendation Notebook:** [GitHub](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/03_hotel_recommendation.ipynb)
-- **Project Status:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 - **Project Architecture:** [Architecture Documentation](docs/project_architecture.md)
 
 ---
@@ -93,7 +92,6 @@ See [docs/project_architecture.md](docs/project_architecture.md) for the full Me
 ```text
 voyage-analytics-mlops/
 ├── README.md
-├── PROJECT_STATUS.md
 ├── .gitignore
 ├── .env.example
 ├── requirements.txt
@@ -155,7 +153,7 @@ voyage-analytics-mlops/
     ├── kubernetes_documentation.md
     ├── airflow_documentation.md
     ├── jenkins_documentation.md
-    ├── technical_implementation_and_screenshots.md
+    ├── VOYAGE_ANALYTICS_COMPLETE_PROJECT_MASTER_REPORT.md
     └── screenshots/
 ```
 
@@ -243,6 +241,6 @@ python -m pytest api/tests/ -v
 
 ## Documentation Links
 
-- [Project Status Tracker](PROJECT_STATUS.md) · [Master Technical Report](docs/VOYAGE_ANALYTICS_COMPLETE_PROJECT_MASTER_REPORT.md) · [Technical Implementation & Screenshots](docs/technical_implementation_and_screenshots.md)
+- [Master Technical Report](docs/VOYAGE_ANALYTICS_COMPLETE_PROJECT_MASTER_REPORT.md)
 - [Architecture](docs/project_architecture.md) · [Regression](docs/regression_workflow.md) · [Classification](docs/classification_workflow.md) · [Recommendation](docs/recommendation_workflow.md)
 - [Flask API](docs/api_documentation.md) · [Streamlit](docs/streamlit_documentation.md) · [MLflow](docs/mlflow_documentation.md) · [Docker](docs/docker_documentation.md) · [Kubernetes](docs/kubernetes_documentation.md) · [Airflow](docs/airflow_documentation.md) · [Jenkins](docs/jenkins_documentation.md)
