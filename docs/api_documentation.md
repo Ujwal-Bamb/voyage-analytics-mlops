@@ -32,3 +32,16 @@
 ## 3. Running & Verification
 - Run locally: `python -m api.app` (port `5001`)
 - Run API tests: `python -m pytest api/tests/ -v` (**3 passed** using Flask test client).
+
+
+---
+
+## Visual Evidence & Screenshots
+
+### Health Endpoint (`GET /health`)
+![Flask API Health Endpoint](screenshots/api-health.png)
+*Figure 1: `GET /health` returning HTTP `200` with `"status": "ok"` and `"model_loaded": true`.*
+
+### Prediction Endpoint (`POST /predict`)
+![Flask API Prediction Endpoint](screenshots/api-prediction.png)
+*Figure 2: `POST /predict` returning a validated flight price prediction (`910.46`) from the serialized pipeline.*

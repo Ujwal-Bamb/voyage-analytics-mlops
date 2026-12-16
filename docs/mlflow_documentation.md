@@ -20,3 +20,16 @@ Controlled via environment variables:
 python -m mlflow_tracking.train_and_register_price_model
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
+
+
+---
+
+## Visual Evidence & Screenshots
+
+### MLflow Run Metrics & Parameters
+![MLflow Run Metrics](screenshots/mlflow-run-metrics.png)
+*Figure 1: MLflow run `91663f20c89f4059ac2c7bca8d24e2a0` (`FINISHED`) showing logged parameters, `MAE = 0.0120`, `RMSE = 0.2235`, `R² = 0.9999996`, and `cv_rmse_sample = 0.5790`.*
+
+### MLflow Model Artifacts & Registry
+![MLflow Model Artifacts](screenshots/mlflow-model-artifacts.png)
+*Figure 2: Saved model artifacts and registered `voyage_flight_price_model` version 3.*

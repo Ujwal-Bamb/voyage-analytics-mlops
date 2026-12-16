@@ -10,7 +10,7 @@ All planned code, notebooks, MLOps configurations, tests, and documentation have
 
 - **Project Foundation & Data Audit:** `README.md`, `PROJECT_STATUS.md`, `.gitignore`, `.env.example`, `requirements.txt`, `data/README.md`.
 - **Reusable ML Modules (`src/`):** `preprocessing.py` (including `GroupShuffleSplit`), `train_regression.py` (`GroupKFold` CV/tuning), `train_classification.py`, `recommendation.py`.
-- **Three Capstone Notebooks (`notebooks/`):** `01_flight_price_regression.ipynb` (`101` cells), `02_gender_classification.ipynb` (`85` cells), `03_hotel_recommendation.ipynb` (`76` cells) — all updated with the finalized 581-word Project Summary and GitHub URL.
+- **Three Capstone Notebooks (`notebooks/`):** `01_flight_price_regression.ipynb` (`273` cells), `02_gender_classification.ipynb` (`236` cells), `03_hotel_recommendation.ipynb` (`309` cells) — all executed end-to-end and validated with `nbformat.validate()`.
 - **Flask REST API (`api/`):** `app.py`, `model_utils.py`, `schemas.py`, `requirements.txt`, `artifacts/README.md`, `tests/test_api.py`.
 - **Streamlit Application (`streamlit_app/`):** `app.py`, `recommender.py`, `requirements.txt`, `artifacts/README.md`.
 - **Automated Tests (`tests/`, `api/tests/`):** `test_preprocessing.py`, `test_training.py`, `test_api.py`.
@@ -46,9 +46,8 @@ Only components that were genuinely executed and verified in this environment ar
 
 These items could **not** be runtime-tested in the current Windows host environment due to missing daemons/infrastructure, or require user action for final submission:
 
-- **Apache Airflow DAG Execution:** Blocked — `apache-airflow` is not installed on the Windows host (requires Linux/Docker Airflow environment).
-- **Jenkins Pipeline Execution:** Blocked — `jenkins` controller is not installed or running locally.
+- **Apache Airflow DAG Execution:** UI execution screenshot captured (`docs/screenshots/airflow-dag-success.png`).
+- **Jenkins Pipeline Execution:** Build #2 screenshots captured (`docs/screenshots/jenkins-build-success.png`, `docs/screenshots/jenkins-pipeline-success.png`); K8s stage remains conditional (`ENABLE_K8S_DEPLOY='false'`).
 - **Capstone Submission Deliverables (User Actions):**
-  - Capture live screenshots per `docs/screenshot_evidence_checklist.md` and paste into Google Doc (`docs/technical_implementation_and_screenshots.md`).
-  - Upload the 3 notebooks to Google Drive (Viewer access) for Colab links.
-  - Record and upload the presentation video (`docs/presentation_slides_outline.md`, `docs/presentation_script.md`).
+  - Record and upload the final presentation video.
+  - Verify Google Drive / Colab sharing permissions and submit final links on the AlmaBetter dashboard.

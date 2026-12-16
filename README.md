@@ -2,24 +2,45 @@
 
 **Capstone Project — Productionization of ML Systems**
 
-> **Repository URL:** `https://github.com/Ujwal-Bamb/voyage-analytics-mlops.git`  
+> **Repository URL:** `https://github.com/Ujwal-Bamb/voyage-analytics-mlops`  
 > **Author / Contributor:** `Ujwal Bamb`
+
+---
+
+## 🚀 Live Application
+
+Explore Voyage Analytics: [Open Live Streamlit Application](https://voyage-analytics-mlops-opfetalz2dqbex9xxpnbrn.streamlit.app/)
+
+The deployed application provides an interactive interface for exploring the Voyage Analytics travel intelligence project, including its available analytics and hotel recommendation features.
+
+## 🔗 Quick Links
+
+- **Live Application:** https://voyage-analytics-mlops-opfetalz2dqbex9xxpnbrn.streamlit.app/
+- **GitHub Repository:** https://github.com/Ujwal-Bamb/voyage-analytics-mlops
+- **Flight Price Regression Notebook:** [GitHub](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/01_flight_price_regression.ipynb)
+- **Gender Classification Notebook:** [GitHub](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/02_gender_classification.ipynb)
+- **Hotel Recommendation Notebook:** [GitHub](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/03_hotel_recommendation.ipynb)
+- **Project Status:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- **Project Architecture:** [Architecture Documentation](docs/project_architecture.md)
 
 ---
 
 ## Table of Contents
 
-1. [Project Overview](#project-overview)
-2. [Problem Statement & Objectives](#problem-statement--objectives)
-3. [Datasets & Relationships](#datasets--relationships)
-4. [Machine Learning Tasks & Results](#machine-learning-tasks--results)
-5. [Project Architecture](#project-architecture)
-6. [Repository Structure](#repository-structure)
-7. [MLOps Components](#mlops-components)
-8. [How to Run & Test](#how-to-run--test)
-9. [Environment & Artifact Handling](#environment--artifact-handling)
-10. [Limitations & Future Improvements](#limitations--future-improvements)
-11. [Documentation Links](#documentation-links)
+1. [Live Application](#-live-application)
+2. [Quick Links](#-quick-links)
+3. [Project Overview](#project-overview)
+4. [Problem Statement & Objectives](#problem-statement--objectives)
+5. [Datasets & Relationships](#datasets--relationships)
+6. [Machine Learning Tasks & Results](#machine-learning-tasks--results)
+7. [Project Architecture](#project-architecture)
+8. [Repository Structure](#repository-structure)
+9. [MLOps Components](#mlops-components)
+10. [Running in Google Colab](#running-in-google-colab)
+11. [How to Run & Test Locally](#how-to-run--test-locally)
+12. [Environment & Artifact Handling](#environment--artifact-handling)
+13. [Limitations & Future Improvements](#limitations--future-improvements)
+14. [Documentation Links](#documentation-links)
 
 ---
 
@@ -134,37 +155,57 @@ voyage-analytics-mlops/
     ├── kubernetes_documentation.md
     ├── airflow_documentation.md
     ├── jenkins_documentation.md
-    ├── final_implementation_audit.md
-    ├── screenshot_evidence_checklist.md
     ├── technical_implementation_and_screenshots.md
-    ├── presentation_slides_outline.md
-    ├── presentation_script.md
-    └── final_submission_checklist.md
+    └── screenshots/
 ```
 
 ## MLOps Components
 
 - **Flask REST API (`api/`):** Serves `GET /health` and `POST /predict` using Pydantic validation and one-time startup loading of `api/artifacts/flight_price_pipeline.pkl`. Tested locally (`3 passed`).
-- **Streamlit App (`streamlit_app/`):** 5-page analytics & hotel recommendation UI delegating directly to `src/recommendation.py`. Tested locally.
-- **MLflow (`mlflow_tracking/`):** Logs nested candidate runs, metrics, artifacts, and registers `voyage_flight_price_model` v1 in SQLite (`mlflow.db`). Runtime verified.
-- **Docker (`docker/Dockerfile`):** `python:3.13-slim`, non-root `appuser`, Gunicorn on port `5001`. Implemented; runtime build pending Docker daemon.
-- **Kubernetes (`k8s/`):** `Deployment` (`replicas: 2`, `/health` probes) and `ClusterIP` `Service` (`80 -> 5001`). YAML validated; cluster deployment pending.
-- **Apache Airflow (`airflow/dags/voyage_regression_dag.py`):** 6-task DAG `voyage_flight_price_regression` with quality gate (`R2 >= 0.90, RMSE <= 100`). Syntax compiled; Airflow runtime pending.
-- **Jenkins (`jenkins/Jenkinsfile`):** 6-stage declarative pipeline with JUnit test reporting and conditional K8s deployment. Implemented; controller run pending.
+- **Streamlit App (`streamlit_app/`):** 5-page analytics & hotel recommendation UI delegating directly to `src/recommendation.py`. Deployed live on Streamlit Community Cloud and tested locally.
+- **MLflow (`mlflow_tracking/`):** Logs nested candidate runs, metrics, artifacts, and registers `voyage_flight_price_model` (v3) in SQLite (`mlflow.db`). Runtime verified.
+- **Docker (`docker/Dockerfile`, `.dockerignore`):** `python:3.13-slim`, non-root `appuser`, Gunicorn on port `5001`. Image `voyage-analytics-api:latest` built and container `voyage-api` verified locally (`/health` → `200`, `/predict` → `200`).
+- **Kubernetes (`k8s/`):** `Deployment` (`replicas: 2`, `/health` probes) and `ClusterIP` `Service` (`80 -> 5001`). Verified locally on Docker Desktop Kubernetes (`2/2` pods ready, service `/health` → `200`, `/predict` → `200`).
+- **Apache Airflow (`airflow/dags/voyage_regression_dag.py`):** 6-task DAG `voyage_flight_price_regression` with quality gate (`R2 >= 0.90, RMSE <= 100`). DAG compiled and UI execution screenshot captured (`docs/screenshots/airflow-dag-success.png`).
+- **Jenkins (`jenkins/Jenkinsfile`):** 6-stage declarative pipeline with JUnit test reporting and conditional K8s deployment (`ENABLE_K8S_DEPLOY='false'`). Build #2 screenshots captured (`docs/screenshots/jenkins-build-success.png`, `docs/screenshots/jenkins-pipeline-success.png`).
+
+## Project Notebooks (Google Colab & Google Drive)
+
+| Notebook | GitHub Source | External Colab / Drive Link |
+| --- | --- | --- |
+| **Flight Price Regression** | [01_flight_price_regression.ipynb](notebooks/01_flight_price_regression.ipynb) | [Open in Google Colab](https://colab.research.google.com/drive/1WOcdzgvnT4ST6kyssMxSlzwhjEQULgeT?usp=sharing) |
+| **Gender Classification (Educational)** | [02_gender_classification.ipynb](notebooks/02_gender_classification.ipynb) | [View on Google Drive (File Link)](https://drive.google.com/file/d/1v87JsRpDXchgnvf84D0DwQO2N5FtR1vZ/view?usp=sharing) |
+| **Hotel Recommendation** | [03_hotel_recommendation.ipynb](notebooks/03_hotel_recommendation.ipynb) | [Open in Google Colab](https://colab.research.google.com/drive/1JP1SsgB6-7JzhS8d6-gs57h3j2LQ0tvm?usp=sharing) |
+
+> **Note:** The Gender Classification link above is a Google Drive file link rather than a direct Colab URL; all three notebooks also load datasets directly from GitHub (`data/`) without manual uploads.
+
+## Visual Evidence & Screenshots
+
+| Component | Screenshot |
+| --- | --- |
+| **Flask API (`POST /predict`)** | ![API Prediction](docs/screenshots/api-prediction.png) |
+| **Streamlit Hotel Recommendations** | ![Streamlit Recommendations](docs/screenshots/streamlit-hotel-recommendations.png) |
+| **MLflow Run & Metrics** | ![MLflow Run](docs/screenshots/mlflow-run-metrics.png) |
+| **Kubernetes Deployment (Local)** | ![Kubernetes Deployment](docs/screenshots/kubernetes-deployment.png) |
+| **Apache Airflow DAG** | ![Airflow DAG](docs/screenshots/airflow-dag-success.png) |
+| **Jenkins Pipeline** | ![Jenkins Pipeline](docs/screenshots/jenkins-pipeline-success.png) |
+
+All 15 project screenshots are stored in [`docs/screenshots/`](docs/screenshots/) and embedded in their respective component documents under `docs/`.
 
 ## Running in Google Colab
 
-All three notebooks are **zero-upload Colab ready**—they automatically clone the repository's `src/` modules and load `data/users.csv`, `data/flights.csv`, and `data/hotels.csv` directly from GitHub (`https://raw.githubusercontent.com/Ujwal-Bamb/voyage-analytics-mlops/main/data/`) without requiring `files.upload()` or Google Drive mounts:
+All three notebooks are **zero-upload Colab ready**—they clone the GitHub repository and load `data/users.csv`, `data/flights.csv`, and `data/hotels.csv` directly without requiring `files.upload()` or Google Drive mounts:
 
-1. Open any notebook in Google Colab using the links below (replace the placeholder URLs with your actual shared Colab links).
-2. Click **Runtime → Run all**.
-3. The setup and data-loading cells automatically fetch `src/` and `data/*.csv` from GitHub.
+| Notebook | GitHub Source | Open in Google Colab |
+| --- | --- | --- |
+| **Flight Price Regression** | [View Notebook](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/01_flight_price_regression.ipynb) | [Open in Colab](https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/01_flight_price_regression.ipynb) |
+| **Gender Classification** | [View Notebook](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/02_gender_classification.ipynb) | [Open in Colab](https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/02_gender_classification.ipynb) |
+| **Hotel Recommendation** | [View Notebook](https://github.com/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/03_hotel_recommendation.ipynb) | [Open in Colab](https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/03_hotel_recommendation.ipynb) |
 
-| Notebook | Google Colab Link (Placeholder — Replace with Actual Link) |
-| --- | --- |
-| **01 — Flight Price Regression** | `[https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/01_flight_price_regression.ipynb]` |
-| **02 — Gender Classification** | `[https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/02_gender_classification.ipynb]` |
-| **03 — Hotel Recommendation** | `[https://colab.research.google.com/github/Ujwal-Bamb/voyage-analytics-mlops/blob/main/notebooks/03_hotel_recommendation.ipynb]` |
+- The GitHub links allow visitors to inspect the original notebooks.
+- The Colab links allow visitors to execute the notebooks in Google Colab.
+- The notebooks use the repository's GitHub-hosted datasets and project modules.
+- Select **Runtime → Run all** to execute each notebook, subject to required dependencies and runtime availability.
 
 ## How to Run & Test Locally
 
@@ -197,12 +238,11 @@ python -m pytest api/tests/ -v
 
 ## Limitations & Future Improvements
 
-- **Limitations:** Docker, Kubernetes, Airflow, and Jenkins require container/cluster runtimes not active on the local Windows host; hotel catalog has 9 city-bound hotels without ratings; gender classification is educational-only.
+- **Limitations:** Apache Airflow full DAG execution and Jenkins controller pipeline execution remain pending; Kubernetes was tested locally on Docker Desktop rather than a cloud cluster; hotel catalog has 9 city-bound hotels without ratings; gender classification is educational-only.
 - **Future Work:** Add real-time hotel availability/ratings, deploy to a live Kubernetes cluster, and enable remote MLflow tracking.
 
 ## Documentation Links
 
-- [Project Status Tracker](PROJECT_STATUS.md) · [Final Implementation Audit](docs/final_implementation_audit.md)
+- [Project Status Tracker](PROJECT_STATUS.md) · [Master Technical Report](docs/VOYAGE_ANALYTICS_COMPLETE_PROJECT_MASTER_REPORT.md) · [Technical Implementation & Screenshots](docs/technical_implementation_and_screenshots.md)
 - [Architecture](docs/project_architecture.md) · [Regression](docs/regression_workflow.md) · [Classification](docs/classification_workflow.md) · [Recommendation](docs/recommendation_workflow.md)
 - [Flask API](docs/api_documentation.md) · [Streamlit](docs/streamlit_documentation.md) · [MLflow](docs/mlflow_documentation.md) · [Docker](docs/docker_documentation.md) · [Kubernetes](docs/kubernetes_documentation.md) · [Airflow](docs/airflow_documentation.md) · [Jenkins](docs/jenkins_documentation.md)
-- [Screenshot Checklist](docs/screenshot_evidence_checklist.md) · [Google Doc Content](docs/technical_implementation_and_screenshots.md) · [Slides Outline](docs/presentation_slides_outline.md) · [Speaking Script](docs/presentation_script.md) · [Submission Checklist](docs/final_submission_checklist.md)

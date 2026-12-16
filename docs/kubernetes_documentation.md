@@ -17,3 +17,12 @@ kubectl scale deployment voyage-analytics-api --replicas=3
 kubectl get deployments,pods,services
 ```
 *(In production clusters where the model artifact is not baked into the image, mount `api/artifacts/` from a `PersistentVolumeClaim`.)*
+
+
+---
+
+## Visual Evidence & Screenshots
+
+### Local Kubernetes Deployment (Docker Desktop)
+![Kubernetes Deployment](screenshots/kubernetes-deployment.png)
+*Figure 1: Local Docker Desktop Kubernetes cluster showing `voyage-analytics-api` Deployment (`2/2` pods `Running`). This verifies local cluster orchestration rather than a managed cloud deployment.*

@@ -21,3 +21,16 @@ curl http://localhost:5001/health
 curl -X POST http://localhost:5001/predict -H "Content-Type: application/json" \
   -d '{"from":"Recife (PE)","to":"Florianopolis (SC)","flightType":"firstClass","time":1.76,"distance":676.53,"agency":"FlyingDrops","date":"12/15/2026"}'
 ```
+
+
+---
+
+## Visual Evidence & Screenshots
+
+### Docker Image Build
+![Docker Image](screenshots/docker-image.png)
+*Figure 1: Built `voyage-analytics-api:latest` Docker image.*
+
+### Running Container
+![Docker Container Running](screenshots/docker-container-running.png)
+*Figure 2: Running `voyage-api` container serving Gunicorn on port `5001`.*

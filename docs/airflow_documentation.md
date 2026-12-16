@@ -17,3 +17,12 @@ validate_data >> preprocess_data >> train_regression_model >> evaluate_model >> 
 
 ## XCom Design
 Only lightweight metadata (dataset path, row counts, scalar metrics, and staging path) is passed through XCom—never DataFrames or model objects.
+
+
+---
+
+## Visual Evidence & Screenshots
+
+### Airflow DAG Execution
+![Airflow DAG Success](screenshots/airflow-dag-success.png)
+*Figure 1: `voyage_flight_price_regression` DAG in the Apache Airflow UI showing successful task execution.*

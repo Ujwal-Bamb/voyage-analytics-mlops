@@ -13,3 +13,28 @@
 ## 3. Data Privacy & Execution
 - Personal names (`users.name`) and raw user IDs are never displayed in the UI.
 - Run from repository root: `streamlit run streamlit_app/app.py`.
+
+
+---
+
+## Visual Evidence & Screenshots
+
+### Home / Project Overview
+![Streamlit Home](screenshots/streamlit-home.png)
+*Figure 1: Home / Project Overview displaying dataset KPIs and navigation.*
+
+### Hotel Recommendations
+![Streamlit Hotel Recommendations](screenshots/streamlit-hotel-recommendations.png)
+*Figure 2: Interactive Hotel Recommendations page powered by `src/recommendation.py`.*
+
+### Hotel & Destination Insights
+![Hotel & Destination Insights](screenshots/hotel-destination-insights.png)
+*Figure 3: Destination-level booking volume and nightly hotel rate comparisons.*
+
+### User Preference Exploration
+![User Preference Exploration](screenshots/user-preference-exploration.png)
+*Figure 4: Non-identifying traveller preference exploration (PII excluded).*
+
+### Travel Analytics Dashboard
+![Travel Analytics Dashboard](screenshots/travel-analytics-dashboard.png)
+*Figure 5: Combined flight and hotel travel analytics dashboard.*
